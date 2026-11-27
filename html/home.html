@@ -1,87 +1,187 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMA - Página Inicial</title>
-  <link rel="stylesheet" href="../css/home.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMA — Loja</title>
+  <link rel="stylesheet" href="../css/home.css" />
 </head>
 <body>
-
-  <header class="top-header">
-    <div class="header-row-top">
-      <a href="#" class="logo-box">
-        <img src="https://via.placeholder.com/40" alt="Logo LUMA" class="logo-alien">
-        <span class="logo-name">LUMA</span>
+  <header>
+    <div>
+      <a href="loja.html" aria-label="LUMA — Página inicial da loja">
+        <img src="caminho/da/imagem.png" alt="" width="28" height="28" aria-hidden="true" />
+        <span>LUMA</span>
       </a>
 
-      <div class="search-center">
-        <div class="search-bar">
-          <input type="text" id="campo-busca" placeholder="PESQUISE AQUI">
-          <button type="button" id="btn-busca"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </div>
+      <form role="search" aria-label="Pesquisar produtos na loja">
+        <label for="pesquisa-loja" class="sr-only">Pesquise aqui</label>
+        <input id="pesquisa-loja" type="search" placeholder="PESQUISE AQUI" />
+        <button type="submit" aria-label="Buscar">🔍</button>
+      </form>
 
-        <nav class="sub-nav">
-          <a href="#">CATEGORIAS</a>
-          <a href="#">PROMOÇÕES</a>
-          <a href="#">HISTORICO</a>
-          <a href="#">CONTATO</a>
-        </nav>
-      </div>
-
-      <div class="header-spacer"></div>
+      <nav aria-label="Conta e carrinho">
+        <a href="#perfil">Mauricio</a>
+        <a href="inicio.html">Vender</a>
+        <a href="#ajuda">Ajuda</a>
+        <a href="#carrinho" aria-label="Carrinho de compras">🛒</a>
+      </nav>
     </div>
 
-    <div class="header-row-bottom">
-      <div class="location-info">
-        <i class="fa-solid fa-earth-americas"></i>
-        <span>ENVIAR PARA MAURICIO</span>
-      </div>
-
-      <div class="user-actions">
-        <a href="#" class="user-profile">
-          <img src="https://via.placeholder.com/24" alt="Avatar" class="mini-alien">
-          <span>Mauricio</span>
-        </a>
-        <span class="divider">|</span>
-        <a href="vender.html" class="action-link">Vender</a>
-        <a href="#" class="action-link">Ajuda</a>
-        <a href="#" class="cart-link">
-          <i class="fa-solid fa-cart-plus"></i>
-        </a>
-      </div>
-    </div>
+    <nav aria-label="Navegação da loja">
+      <ul>
+        <li><a href="#categorias">CATEGORIAS</a></li>
+        <li><a href="#promocoes">PROMOÇÕES</a></li>
+        <li><a href="#historico">HISTÓRICO</a></li>
+        <li><a href="#contato">CONTATO</a></li>
+      </ul>
+      <a href="#destino">ENVIAR PARA MAURICIO</a>
+    </nav>
   </header>
 
-  <main class="page-content">
-    <section class="banner-section">
-      <img src="../imagens/teclados.jpg" alt="Banner Teclados e Periféricos" class="hero-banner">
+  <main>
+   <section aria-label="Carrossel de promoções">
+      <input type="radio" name="slide-promo" id="promo-1" checked />
+      <input type="radio" name="slide-promo" id="promo-2" />
+      <input type="radio" name="slide-promo" id="promo-3" />
+
+      <ul>
+        <li>
+          <figure>
+            <img src="caminho/da/imagem.png" alt="Teclados e periféricos gamer em destaque" />
+            <figcaption>Teclados e periféricos gamer em destaque — até 30% OFF</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="caminho/da/imagem-2.png" alt="Promoção de memórias RAM DDR4 e DDR5" />
+            <figcaption>Upgrades de memória RAM com frete especial</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="caminho/da/imagem-3.png" alt="Áudio e setups completos em promoção" />
+            <figcaption>Fones e caixas de som com condições exclusivas</figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <nav aria-label="Selecionar promoção">
+        <label for="promo-1" aria-label="Promoção 1"></label>
+        <label for="promo-2" aria-label="Promoção 2"></label>
+        <label for="promo-3" aria-label="Promoção 3"></label>
+      </nav>
     </section>
 
-    <section class="products-section">
-      <h1 class="section-title">CONFIRA NOSSAS NOVIDADES</h1>
+    <section aria-labelledby="titulo-novidades">
+      <h1 id="titulo-novidades">CONFIRA NOSSAS NOVIDADES</h1>
 
-      <div class="products-grid" id="vitrine-produtos">
-        <article class="product-card">
-          <div class="product-img-box">
-            <img src="https://via.placeholder.com/200x160?text=Teclado+Rosa" alt="Teclado Mecânico Sem Fio AULA Hero S75pro">
-          </div>
-          <div class="product-info">
-            <p class="product-name">Teclado Mecânico Sem Fio AULA Hero S75pro</p>
-            <p class="product-price">R$ 276,99</p>
-            <div class="product-rating">
-              <i class="fa-solid fa-star star-filled"></i>
-              <i class="fa-solid fa-star star-filled"></i>
-              <i class="fa-solid fa-star star-filled"></i>
-              <i class="fa-solid fa-star star-filled"></i>
-              <i class="fa-solid fa-star star-empty"></i>
-            </div>
-          </div>
-        </article>
-      </div>
+      <ul>
+        <li>
+          <article>
+            <a href="#produto-1">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Teclado Mecânico Sem Fio AULA Hero S75pro" />
+              </figure>
+              <h2>Teclado Mecânico Sem Fio AULA Hero S75pro</h2>
+              <data value="276.99">R$276,99</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-2">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Fone de Ouvido Moondrop Old Fashioned On-ear" />
+              </figure>
+              <h2>Fone de Ouvido Moondrop Old Fashioned On-ear</h2>
+              <data value="156.43">R$ 156,43</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-3">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Memória Corsair Pro 16gb (2x8gb) 3600mhz Ddr4" />
+              </figure>
+              <h2>Memória Corsair Pro 16gb(2×8gb) 3600mhz Ddr4</h2>
+              <data value="1209.19">R$ 1.209,19</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-4">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Mouse Gamer Sem Fio SMAILWOLF RS8 2026" />
+              </figure>
+              <h2>Mouse Gamer Sem Fio SMAILWOLF RS8 2026</h2>
+              <data value="70.76">R$ 70,76</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-5">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Caixa de Som 8BitDo Retro Cube 2" />
+              </figure>
+              <h2>Caixa de Som 8BitDo Retro Cube 2, Caixa de Som</h2>
+              <data value="246.99">R$ 246,99</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-6">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Teclado Mecânico Gamer Sem Fio Aula Hero 68" />
+              </figure>
+              <h2>Teclado Mecânico Gamer Sem Fio Aula Hero 68</h2>
+              <data value="303.99">R$ 303,99</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-7">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Memória Ram Z Series 16gb Rise Mode" />
+              </figure>
+              <h2>Memória Ram Z Series 16gb 1 Rise Mode Rm-d4-16g-3200</h2>
+              <data value="867.42">R$ 867,42</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a href="#produto-8">
+              <figure>
+                <img src="caminho/da/imagem.png" alt="Memoria Ram Asgard Loki W2 Ddr4 16gb 3200mhz Rgb" />
+              </figure>
+              <h2>Memoria Ram Asgard Loki W2 Ddr4 16gb (2×8gb) 3200mhz Rgb</h2>
+              <data value="800.00">R$ 800,00</data>
+              <p aria-label="Avaliação: 5 de 5 estrelas">★★★★★</p>
+            </a>
+          </article>
+        </li>
+      </ul>
     </section>
   </main>
-
-  <script src="../js/home.js"></script>
 </body>
 </html>

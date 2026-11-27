@@ -1,0 +1,479 @@
+:root {
+  --bg-app: #f6f3fc;
+  --bg-surface: #ffffff;
+  --bg-lilac-soft: #ede6fb;
+  --bg-lilac-card: #ece4fb;
+  --bg-lilac-active: #dcd0f8;
+
+  --text-main: #181523;
+  --text-muted: #67607a;
+  --border-subtle: #d8cef0;
+  --border-card: #cfc3eb;
+  --accent-primary: #6f38e8;
+  --accent-secondary: #8b5cf6;
+
+  --status-success-bg: #dcfce7;
+  --status-success-text: #166534;
+  --status-warning-bg: #fef3c7;
+  --status-warning-text: #92400e;
+  --status-info-bg: #e0e7ff;
+  --status-info-text: #3730a3;
+  --status-danger-bg: #fee2e2;
+  --status-danger-text: #991b1b;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-app);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 320px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header header"
+    "sidebar main right-rail";
+  gap: 16px;
+  min-height: 100vh;
+}
+
+body > header > a img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cabeçalho superior */
+body > header {
+  grid-area: header;
+  background-color: var(--bg-surface);
+  border: 2px solid #38bdf8;
+  border-radius: var(--radius-lg);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body > header > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+body > header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+body > header nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+body > header nav button {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Menu lateral esquerdo */
+body > aside[aria-label="Menu principal"] {
+  grid-area: sidebar;
+  background-color: var(--bg-lilac-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+body > aside[aria-label="Menu principal"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body > aside[aria-label="Menu principal"] nav a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+
+body > aside[aria-label="Menu principal"] nav a[aria-current="page"] {
+  background-color: var(--bg-lilac-active);
+  border-color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+body > aside[aria-label="Menu principal"] footer a {
+  display: inline-block;
+  padding: 8px 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* Área principal */
+main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+main > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+main > header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+main > header p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+main > header button {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+/* KPIs */
+section[aria-label="Indicadores principais"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+section[aria-label="Indicadores principais"] article {
+  background-color: var(--bg-lilac-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+section[aria-label="Indicadores principais"] h2 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+section[aria-label="Indicadores principais"] data {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+section[aria-label="Indicadores principais"] p {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Seções em grade */
+section[aria-label="Análise de vendas e produtos"],
+section[aria-label="Pedidos e estoque por produto"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+main article {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+main article > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+main article > header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+main article > header a {
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Produtos mais vendidos */
+section[aria-label="Análise de vendas e produtos"] ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+section[aria-label="Análise de vendas e produtos"] li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+}
+
+section[aria-label="Análise de vendas e produtos"] li span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+section[aria-label="Análise de vendas e produtos"] meter {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 8px;
+}
+
+/* Tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+thead th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+tbody td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #f1ecfc;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody td span {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+
+/* Coluna lateral direita */
+body > aside[aria-label="Resumo operacional e movimentações"] {
+  grid-area: right-rail;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body > aside[aria-label="Resumo operacional e movimentações"] > section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+body > aside[aria-label="Resumo operacional e movimentações"] > section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+body > aside[aria-label="Resumo operacional e movimentações"] h2 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+body > aside[aria-label="Resumo operacional e movimentações"] > section > header a {
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Alertas de estoque */
+section[aria-labelledby="titulo-alertas-estoque"] dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+section[aria-labelledby="titulo-alertas-estoque"] dl > div {
+  background-color: var(--bg-lilac-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+}
+
+section[aria-labelledby="titulo-alertas-estoque"] dt {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  order: 2;
+}
+
+section[aria-labelledby="titulo-alertas-estoque"] dd {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  order: 1;
+}
+
+section[aria-labelledby="titulo-alertas-estoque"] dl > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pedidos por status */
+section[aria-labelledby="titulo-pedidos-status"] dl {
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+section[aria-labelledby="titulo-pedidos-status"] dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+section[aria-labelledby="titulo-pedidos-status"] dt {
+  color: var(--text-muted);
+}
+
+section[aria-labelledby="titulo-pedidos-status"] dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Movimentações recentes */
+section[aria-labelledby="titulo-movimentacoes"] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+section[aria-labelledby="titulo-movimentacoes"] li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1ecfc;
+  font-size: 0.85rem;
+}
+
+section[aria-labelledby="titulo-movimentacoes"] li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+section[aria-labelledby="titulo-movimentacoes"] li span {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: var(--bg-lilac-soft);
+  color: var(--accent-primary);
+}
+
+section[aria-labelledby="titulo-movimentacoes"] li p {
+  margin: 0;
+  color: var(--text-main);
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+  body {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "sidebar right-rail";
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "right-rail";
+  }
+}

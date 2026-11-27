@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos — LUMA</title>
+  <link rel="stylesheet" href="../css/pedidos.css" />
+</head>
+<body>
+  <header>
+    <a href="inicio.html" aria-label="LUMA — Página inicial">
+      <img src="../imagens/alien login.png" alt="" width="28" height="28" aria-hidden="true" />
+      <span>LUMA</span>
+    </a>
+
+    <nav aria-label="Ações da conta">
+      <a href="#perfil">Mauricio</a>
+      <button type="button" aria-label="Notificações">🔔</button>
+    </nav>
+  </header>
+
+  <aside aria-label="Menu principal">
+    <nav>
+      <ul>
+        <li><a href="inicio.html">Início</a></li>
+        <li><a href="pedidos.html" aria-current="page">Pedidos</a></li>
+        <li><a href="estoque.html">Estoque</a></li>
+        <li><a href="configuracoes.html">Configurações</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Pedidos</h1>
+    </header>
+
+    <nav aria-label="Filtros por status de pedido">
+      <ul>
+        <li><button type="button" aria-pressed="true">Todos (12)</button></li>
+        <li><button type="button" aria-pressed="false">Aguardando pagamento (2)</button></li>
+        <li><button type="button" aria-pressed="false">Pagos (6)</button></li>
+        <li><button type="button" aria-pressed="false">Em separação (1)</button></li>
+        <li><button type="button" aria-pressed="false">Enviados (2)</button></li>
+        <li><button type="button" aria-pressed="false">Entregues (1)</button></li>
+        <li><button type="button" aria-pressed="false">Cancelados (0)</button></li>
+      </ul>
+    </nav>
+
+    <form role="search" aria-label="Filtrar pedidos">
+      <label for="busca-pedido" class="sr-only">Buscar por número do pedido, nome do cliente ou CPF</label>
+      <input
+        id="busca-pedido"
+        type="search"
+        placeholder="Buscar por número do pedido, nome do cliente ou CPF..."
+      />
+
+      <button type="button">Período</button>
+    </form>
+
+    <section aria-label="Lista de pedidos">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Pedido</th>
+            <th scope="col">
+              <button type="button">Data ↑</button>
+            </th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col">Canal</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="#pedido-10482">#PED-10482</a></td>
+            <td><time datetime="2026-09-28T14:32">28/09/2026 14:32</time></td>
+            <td>João Silva</td>
+            <td><data value="484.70">R$ 484,70</data></td>
+            <td><span>Pago</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10482">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10481">#PED-10481</a></td>
+            <td><time datetime="2026-09-27T16:21">27/09/2026 16:21</time></td>
+            <td>Mariana Costa</td>
+            <td><data value="299.90">R$ 299,90</data></td>
+            <td><span>Em separação</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10481">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10480">#PED-10480</a></td>
+            <td><time datetime="2026-09-27T11:00">27/09/2026 11:00</time></td>
+            <td>Carlos Souza</td>
+            <td><data value="679.90">R$ 679,90</data></td>
+            <td><span>Enviado</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10480">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10479">#PED-10479</a></td>
+            <td><time datetime="2026-09-26T18:47">26/09/2026 18:47</time></td>
+            <td>Fernando Lima</td>
+            <td><data value="159.90">R$ 159,90</data></td>
+            <td><span>Entregue</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10479">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10478">#PED-10478</a></td>
+            <td><time datetime="2026-09-25T09:12">25/09/2026 09:12</time></td>
+            <td>Rafael Oliveira</td>
+            <td><data value="398.00">R$ 398,00</data></td>
+            <td><span>Ag. pagamento</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10478">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10477">#PED-10477</a></td>
+            <td><time datetime="2026-09-24T14:05">24/09/2026 14:05</time></td>
+            <td>Ana Pereira</td>
+            <td><data value="212.50">R$ 212,50</data></td>
+            <td><span>Pago</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10477">Ver</a></td>
+          </tr>
+          <tr>
+            <td><a href="#pedido-10476">#PED-10476</a></td>
+            <td><time datetime="2026-09-23T10:30">23/09/2026 10:30</time></td>
+            <td>Beatriz Santos</td>
+            <td><data value="547.00">R$ 547,00</data></td>
+            <td><span>Enviado</span></td>
+            <td>Site</td>
+            <td><a href="#pedido-10476">Ver</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

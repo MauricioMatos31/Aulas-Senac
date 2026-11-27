@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início — LUMA</title>
+  <link rel="stylesheet" href="../css/inicio.css">
+</head>
+<body>
+  <header>
+    <a href="#" aria-label="LUMA — Página inicial">
+      <img src="../imagens/alien login.png" alt="alien logo">
+      <span>LUMA</span>
+    </a>
+
+    <nav aria-label="Ações da conta">
+      <a href="#perfil">Mauricio</a>
+      
+      <button type="button" aria-label="Notificações">🔔</button>
+    </nav>
+  </header>
+
+  <aside aria-label="Menu principal">
+    <nav>
+      <ul>
+        <li><a href="#inicio" aria-current="page">Início</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="#estoque">Estoque</a></li>
+        <li><a href="#configuracoes">Configurações</a></li>
+      </ul>
+    </nav>
+
+    <footer>
+      <a href="#sair">Sair</a>
+    </footer>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Olá, Mauricio</h1>
+        <p>Acompanhe pedidos, vendas e estoque</p>
+      </div>
+
+      <button type="button" aria-label="Selecionar período">
+        <time datetime="2026-10-01">01–07 Out 2026</time>
+      </button>
+    </header>
+
+    <section aria-label="Indicadores principais">
+      <article>
+        <h2>Faturamento</h2>
+        <data value="4480.00">R$ 4.480,00</data>
+        <p>Últimos 7 dias</p>
+      </article>
+
+      <article>
+        <h2>Pedidos</h2>
+        <data value="54">54</data>
+        <p>Últimos 7 dias</p>
+      </article>
+
+      <article>
+        <h2>Ticket médio</h2>
+        <data value="89.00">R$ 89,00</data>
+        <p>Últimos 7 dias</p>
+      </article>
+    </section>
+
+    <section aria-label="Análise de vendas e produtos">
+      <article>
+        <header>
+          <h2>Vendas dos últimos 7 dias</h2>
+        </header>
+        <figure>
+          <canvas id="graficoVendas" aria-label="Gráfico de vendas dos últimos 7 dias"></canvas>
+          <figcaption>Vendas diárias entre 01/10 e 07/10</figcaption>
+        </figure>
+      </article>
+
+      <article>
+        <header>
+          <h2>Produtos mais vendidos</h2>
+          <a href="#produtos-mais-vendidos">ver todos →</a>
+        </header>
+
+        <ol>
+          <li>
+            <strong>SKU-001</strong>
+            <span>25 un. · R$ 1.050,00</span>
+            <meter value="25" min="0" max="30"></meter>
+          </li>
+          <li>
+            <strong>SKU-005</strong>
+            <span>19 un. · R$ 1.200,00</span>
+            <meter value="19" min="0" max="30"></meter>
+          </li>
+          <li>
+            <strong>SKU-002</strong>
+            <span>7 un. · R$ 696,00</span>
+            <meter value="7" min="0" max="30"></meter>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <section aria-label="Pedidos e estoque por produto">
+      <article>
+        <header>
+          <h2>Pedidos recentes</h2>
+          <a href="#pedidos">ver todos →</a>
+        </header>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nº Pedido</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#PED-10482</td>
+              <td>João Silva</td>
+              <td><data value="454.70">R$ 454,70</data></td>
+              <td><span>Pago</span></td>
+              <td><a href="#pedido-10482">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10481</td>
+              <td>Mariana Costa</td>
+              <td><data value="260.00">R$ 260,00</data></td>
+              <td><span>Em preparação</span></td>
+              <td><a href="#pedido-10481">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10480</td>
+              <td>Carlos Souza</td>
+              <td><data value="879.90">R$ 879,90</data></td>
+              <td><span>Enviado</span></td>
+              <td><a href="#pedido-10480">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10479</td>
+              <td>Fernanda Lima</td>
+              <td><data value="138.80">R$ 138,80</data></td>
+              <td><span>Entregue</span></td>
+              <td><a href="#pedido-10479">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10478</td>
+              <td>Rafael Oliveira</td>
+              <td><data value="350.00">R$ 350,00</data></td>
+              <td><span>Ag. pagamento</span></td>
+              <td><a href="#pedido-10478">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10477</td>
+              <td>Ana Pereira</td>
+              <td><data value="212.50">R$ 212,50</data></td>
+              <td><span>Pago</span></td>
+              <td><a href="#pedido-10477">Ver</a></td>
+            </tr>
+            <tr>
+              <td>#PED-10476</td>
+              <td>Beatriz Santos</td>
+              <td><data value="547.80">R$ 547,80</data></td>
+              <td><span>Enviado</span></td>
+              <td><a href="#pedido-10476">Ver</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article>
+        <header>
+          <h2>Estoque por produto</h2>
+          <a href="#estoque">ver todos →</a>
+        </header>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Estoque</th>
+              <th scope="col">Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SKU-001</td>
+              <td>
+                <meter value="41" min="0" max="50"></meter>
+                <span>41</span>
+              </td>
+              <td><span>Em estoque</span></td>
+            </tr>
+            <tr>
+              <td>SKU-002</td>
+              <td>
+                <meter value="8" min="0" max="50"></meter>
+                <span>8</span>
+              </td>
+              <td><span>Baixo</span></td>
+            </tr>
+            <tr>
+              <td>SKU-003</td>
+              <td>
+                <meter value="3" min="0" max="50"></meter>
+                <span>3</span>
+              </td>
+              <td><span>Baixo</span></td>
+            </tr>
+            <tr>
+              <td>SKU-004</td>
+              <td>
+                <meter value="0" min="0" max="50"></meter>
+                <span>0</span>
+              </td>
+              <td><span>Sem estoque</span></td>
+            </tr>
+            <tr>
+              <td>SKU-005</td>
+              <td>
+                <meter value="15" min="0" max="50"></meter>
+                <span>15</span>
+              </td>
+              <td><span>Em estoque</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <aside aria-label="Resumo operacional e movimentações">
+    <section aria-labelledby="titulo-alertas-estoque">
+      <header>
+        <h2 id="titulo-alertas-estoque">Alertas de estoque</h2>
+        <a href="#estoque">ver estoque →</a>
+      </header>
+
+      <dl>
+        <div>
+          <dt>Em estoque</dt>
+          <dd><data value="2">2</data></dd>
+        </div>
+        <div>
+          <dt>Críticos</dt>
+          <dd><data value="2">2</data></dd>
+        </div>
+        <div>
+          <dt>Sem estoque</dt>
+          <dd><data value="1">1</data></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="titulo-pedidos-status">
+      <header>
+        <h2 id="titulo-pedidos-status">Pedidos por status</h2>
+        <a href="#pedidos">ver todos →</a>
+      </header>
+
+      <figure>
+        <canvas id="graficoStatusPedidos" aria-label="Gráfico de pedidos por status"></canvas>
+        <figcaption><strong>12</strong> pedidos no total</figcaption>
+      </figure>
+
+      <dl>
+        <div>
+          <dt>Aguardando pagamento</dt>
+          <dd><data value="2">2</data></dd>
+        </div>
+        <div>
+          <dt>Pagos</dt>
+          <dd><data value="6">6</data></dd>
+        </div>
+        <div>
+          <dt>Em separação</dt>
+          <dd><data value="1">1</data></dd>
+        </div>
+        <div>
+          <dt>Enviados</dt>
+          <dd><data value="2">2</data></dd>
+        </div>
+        <div>
+          <dt>Entregues</dt>
+          <dd><data value="1">1</data></dd>
+        </div>
+        <div>
+          <dt>Cancelados</dt>
+          <dd><data value="0">0</data></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="titulo-movimentacoes">
+      <header>
+        <h2 id="titulo-movimentacoes">Movimentações recentes</h2>
+      </header>
+
+      <ul>
+        <li>
+          <span>Entrada</span>
+          <p>Reposição de fornecedor</p>
+        </li>
+        <li>
+          <span>Saída</span>
+          <p>Pedido #004</p>
+        </li>
+        <li>
+          <span>Saída</span>
+          <p>Pedido #003</p>
+        </li>
+        <li>
+          <span>Ajuste</span>
+          <p>Contagem de Inventário</p>
+        </li>
+      </ul>
+    </section>
+  </aside>
+</body>
+</html>

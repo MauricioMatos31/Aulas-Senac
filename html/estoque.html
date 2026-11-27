@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produtos e Estoque — LUMA</title>
+  <link rel="stylesheet" href="../css/estoque.css" />
+</head>
+<body>
+  <header>
+    <a href="inicio.html" aria-label="LUMA — Página inicial">
+      <img src="caminho/da/imagem.png" alt="" width="28" height="28" aria-hidden="true" />
+      <span>LUMA</span>
+    </a>
+
+    <nav aria-label="Ações da conta">
+      <a href="#perfil">Mauricio</a>
+      <button type="button" aria-label="Notificações">🔔</button>
+    </nav>
+  </header>
+
+  <aside aria-label="Menu principal">
+    <nav>
+      <ul>
+        <li><a href="inicio.html">Início</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="estoque.html" aria-current="page">Estoque</a></li>
+        <li><a href="configuracoes.html">Configurações</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Produtos e Estoque</h1>
+
+      <nav aria-label="Ações de catálogo e estoque">
+        <a href="cadastro-produto.html">+ Novo produto</a>
+        <button type="button">+ Entrada de estoque</button>
+      </nav>
+    </header>
+
+    <section aria-label="Catálogo de produtos">
+      <header>
+        <h2>Catálogo</h2>
+        <form role="search" aria-label="Buscar produto">
+          <label for="busca-produto" class="sr-only">Buscar produto ou SKU</label>
+          <input id="busca-produto" type="search" placeholder="Buscar produto ou SKU..." />
+        </form>
+      </header>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Produto</th>
+            <th scope="col">SKU</th>
+            <th scope="col">Preço</th>
+            <th scope="col">Estoque</th>
+            <th scope="col">Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <button type="button" aria-pressed="true">Produto A</button>
+            </td>
+            <td>SKU-001</td>
+            <td><data value="90.00">R$ 90,00</data></td>
+            <td><meter value="42" min="0" max="50"></meter> 42</td>
+            <td><span>Em estoque</span></td>
+          </tr>
+          <tr>
+            <td>
+              <button type="button" aria-pressed="false">Produto B</button>
+            </td>
+            <td>SKU-002</td>
+            <td><data value="90.00">R$ 90,00</data></td>
+            <td><meter value="8" min="0" max="50"></meter> 8</td>
+            <td><span>Baixo</span></td>
+          </tr>
+          <tr>
+            <td>
+              <button type="button" aria-pressed="false">Produto C</button>
+            </td>
+            <td>SKU-003</td>
+            <td><data value="90.00">R$ 90,00</data></td>
+            <td><meter value="0" min="0" max="50"></meter> 0</td>
+            <td><span>Baixo</span></td>
+          </tr>
+          <tr>
+            <td>
+              <button type="button" aria-pressed="false">Produto D</button>
+            </td>
+            <td>SKU-004</td>
+            <td><data value="90.00">R$ 90,00</data></td>
+            <td><meter value="0" min="0" max="50"></meter> 0</td>
+            <td><span>Esgotado</span></td>
+          </tr>
+          <tr>
+            <td>
+              <button type="button" aria-pressed="false">Produto E</button>
+            </td>
+            <td>SKU-005</td>
+            <td><data value="90.00">R$ 90,00</data></td>
+            <td><meter value="15" min="0" max="50"></meter> 15</td>
+            <td><span>Em estoque</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside aria-label="Detalhes e movimentações do produto selecionado">
+      <article aria-labelledby="nome-produto-detalhe">
+        <header>
+          <h2 id="nome-produto-detalhe">Produto A</h2>
+          <span>Em estoque</span>
+        </header>
+
+        <section aria-label="Cadastro do produto">
+          <h3>Cadastro</h3>
+          <dl>
+            <div>
+              <dt>SKU</dt>
+              <dd>SKU-001</dd>
+            </div>
+            <div>
+              <dt>Categoria</dt>
+              <dd>[Categoria]</dd>
+            </div>
+            <div>
+              <dt>Preço de venda</dt>
+              <dd><data value="90.00">R$ 90,00</data></dd>
+            </div>
+            <div>
+              <dt>Custo</dt>
+              <dd><data value="90.00">R$ 90,00</data></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-label="Níveis de estoque">
+          <h3>Estoque</h3>
+          <dl>
+            <div>
+              <dt>Quantidade atual</dt>
+              <dd><strong>42 un.</strong></dd>
+            </div>
+            <div>
+              <dt>Estoque mínimo</dt>
+              <dd><strong>10 un.</strong></dd>
+            </div>
+          </dl>
+        </section>
+
+        <nav aria-label="Ações do produto">
+          <button type="button">Entrada</button>
+          <button type="button">Saída</button>
+          <a href="editar-produto.html">Editar produto</a>
+        </nav>
+
+        <section aria-label="Movimentações recentes do produto">
+          <h3>Movimentações recentes</h3>
+          <ul>
+            <li>
+              <span>Entrada</span>
+              <p>Reposição de fornecedor</p>
+              <data value="20">+20 un</data>
+            </li>
+            <li>
+              <span>Saída</span>
+              <p>Pedido #0004</p>
+              <data value="-1">-1 un</data>
+            </li>
+            <li>
+              <span>Saída</span>
+              <p>Pedido #0003</p>
+              <data value="-1">-1 un</data>
+            </li>
+            <li>
+              <span>Ajuste</span>
+              <p>Contagem de Inventário</p>
+              <data value="-1">-1 un</data>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>
