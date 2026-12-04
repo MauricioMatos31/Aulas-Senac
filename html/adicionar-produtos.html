@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adicionar pedido — LUMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Creepster&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/adicionar-pedido.css" />
+  <script src="../js/adicionar-pedido.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="inicio.html" aria-label="LUMA — Página inicial">
+      <img src="../imagens/alien login.png" alt="" width="28" height="28" aria-hidden="true" />
+      <span>LUMA</span>
+    </a>
+
+    <nav aria-label="Ações da conta">
+      <a href="#perfil">Mauricio</a>
+      <a href="home.html">Vender</a>
+      <a href="#ajuda">Ajuda</a>
+      <button type="button" aria-label="Notificações">🔔</button>
+    </nav>
+  </header>
+
+  <aside aria-label="Menu principal">
+    <nav>
+      <ul>
+        <li><a href="inicio.html">Início</a></li>
+        <li><a href="pedidos.html" aria-current="page">Pedidos</a></li>
+        <li><a href="estoque.html">Estoque</a></li>
+        <li><a href="configuracoes.html">Configurações</a></li>
+      </ul>
+    </nav>
+
+    <footer>
+      <a href="#sair">Sair</a>
+    </footer>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Adicionar pedido</h1>
+    </header>
+
+    <form action="#salvar-pedido" method="post">
+     <section aria-labelledby="titulo-novo-produto-estoque">
+  <h2 id="titulo-novo-produto-estoque">Adicionar produto ao estoque</h2>
+
+  <form id="form-novo-produto-estoque">
+    <p>
+      <label for="prod-nome">Produto</label>
+      <input id="prod-nome" name="nome" type="text" placeholder="Ex: Produto F" required />
+    </p>
+
+    <p>
+      <label for="prod-sku">SKU</label>
+      <input id="prod-sku" name="sku" type="text" placeholder="SKU-006" required />
+    </p>
+
+    <p>
+      <label for="prod-categoria">Categoria</label>
+      <input id="prod-categoria" name="categoria" type="text" placeholder="Periféricos" />
+    </p>
+
+    <p>
+      <label for="prod-preco">Preço de venda</label>
+      <input id="prod-preco" name="preco" type="number" step="0.01" min="0" value="90.00" required />
+    </p>
+
+    <p>
+      <label for="prod-custo">Custo</label>
+      <input id="prod-custo" name="custo" type="number" step="0.01" min="0" value="90.00" required />
+    </p>
+
+    <p>
+      <label for="prod-qtd">Estoque inicial</label>
+      <input id="prod-qtd" name="quantidade" type="number" min="0" value="10" required />
+    </p>
+
+    <p>
+      <label for="prod-minimo">Estoque mínimo</label>
+      <input id="prod-minimo" name="minimo" type="number" min="0" value="10" required />
+    </p>
+
+    <button type="submit">Adicionar ao estoque</button>
+  </form>
+</section>
+
+      <section aria-labelledby="sec-itens-pagamento">
+        <h2 id="sec-itens-pagamento">Resumo e status</h2>
+
+        <p>
+          <label for="produto-pedido">Produto principal</label>
+          <input id="produto-pedido" name="produto" type="text" placeholder="Ex: Teclado Mecânico Sem Fio" required />
+        </p>
+
+        <p>
+          <label for="quantidade-pedido">Quantidade de itens</label>
+          <input id="quantidade-pedido" name="quantidade" type="number" min="1" value="1" required />
+        </p>
+
+        <p>
+          <label for="total-pedido">Total do pedido (R$)</label>
+          <input id="total-pedido" name="total" type="number" step="0.01" min="0" placeholder="0.00" required />
+        </p>
+
+        <p>
+          <label for="status-pedido">Status inicial</label>
+          <select id="status-pedido" name="status">
+            <option value="Aguardando pagamento">Aguardando pagamento</option>
+            <option value="Pago" selected>Pago</option>
+            <option value="Em separação">Em separação</option>
+            <option value="Enviado">Enviado</option>
+            <option value="Entregue">Entregue</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="data-pedido">Data e hora</label>
+          <input id="data-pedido" name="data" type="datetime-local" />
+        </p>
+
+        <footer>
+          <a href="pedidos.html">Cancelar</a>
+          <button type="submit">Salvar pedido</button>
+        </footer>
+      </section>
+    </form>
+  </main>
+</body>
+</html>

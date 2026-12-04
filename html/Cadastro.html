@@ -1,73 +1,117 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMA - Cadastre-se</title>
-  <link rel="stylesheet" href="../css/cadastro.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastre-se — LUMA</title>
+  <link rel="stylesheet" href="../css/cadastro.css" />
 </head>
 <body>
+  <header>
+    <a href="home.html" aria-label="LUMA — Página inicial">
+      <img src="../imagens/alien email.png" alt="" width="30" height="30" aria-hidden="true" />
+      <span>LUMA</span>
+    </a>
 
-  <header class="navbar">
-    <div class="logo-area">
-      <img src="../imagens/alien email.png" alt="Logo LUMA" class="logo-img">
-      <span class="logo-text">LUMA</span>
-    </div>
-
-    <nav class="nav-links">
-      <a href="home.html">HOME</a>
-      <a href="#">SUPORTE</a>
-      <a href="LUMA login.html">LOGIN</a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="home.html#produtos">PRODUTOS</a></li>
+        <li><a href="LUMA login.html">LOGIN</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main class="main-container">
-    <div class="register-card">
-      <div class="alien-top-wrapper">
-        <div class="alien-glow"></div>
-        <img src="../imagens/alien login.png" alt="Alien Topo" class="alien-top-img">
-      </div>
+  <main>
+    <section aria-labelledby="titulo-cadastro">
+      <figure>
+        <img src="../imagens/alien email.png" alt="alien logo" width="64" height="64" aria-hidden="true" />
+      </figure>
 
-      <h1 class="card-title">CADASTRE-SE</h1>
+      <h1 id="titulo-cadastro">CADASTRE-SE</h1>
 
-      <div class="role-selector">
-        <button type="button" class="role-btn active" onclick="selecionarPerfil(this)">CLIENTE</button>
-        <button type="button" class="role-btn" onclick="selecionarPerfil(this)">VENDEDOR</button>
-      </div>
+      <form action="#cadastrar" method="post">
+        <fieldset>
+          <legend class="sr-only">Tipo de conta</legend>
+          <label>
+            <input type="radio" name="tipo_conta" value="cliente" checked />
+            <span>CLIENTE</span>
+          </label>
+          <label>
+            <input type="radio" name="tipo_conta" value="vendedor" />
+            <span>VENDEDOR</span>
+          </label>
+        </fieldset>
 
-      <form class="register-form">
-        <div class="input-pill">
-          <i class="fa-regular fa-envelope"></i>
-          <input type="email" placeholder="EMAIL" required>
-        </div>
+        <p>
+          <label for="email" class="sr-only">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="EMAIL" required />
+        </p>
 
-        <div class="input-pill">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" placeholder="SENHA" required>
-        </div>
+        <p>
+          <label for="senha" class="sr-only">Senha</label>
+          <input id="senha" name="senha" type="password" placeholder="SENHA" required />
+        </p>
 
-        <div class="input-pill">
-          <i class="fa-regular fa-id-card"></i>
-          <input type="text" placeholder="DOCUMENTO" required>
-        </div>
+        <p>
+          <label for="documento" class="sr-only">Documento</label>
+          <input id="documento" name="documento" type="text" placeholder="DOCUMENTO" required />
+        </p>
 
-        <div class="input-pill">
-          <i class="fa-solid fa-phone"></i>
-          <input type="tel" placeholder="TELEFONE" required>
-        </div>
+        <p>
+          <label for="telefone" class="sr-only">Telefone</label>
+          <input id="telefone" name="telefone" type="tel" placeholder="TELEFONE" required />
+        </p>
 
-        <div class="input-pill">
-          <i class="fa-solid fa-earth-americas"></i>
-          <input type="text" placeholder="CEP" required>
-        </div>
+        <p>
+          <label for="cep" class="sr-only">CEP</label>
+          <input id="cep" name="cep" type="text" placeholder="CEP" required />
+        </p>
 
-        <div class="form-actions">
-          <button type="button" class="btn-cancel">CANCELAR</button>
-          <button type="submit" class="btn-submit">CADASTRAR</button>
-        </div>
+        <footer>
+          <a href="LUMA login.html">CANCELAR</a>
+          <button type="submit">CADASTRAR</button>
+        </footer>
       </form>
-    </div>
+    </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const radios = document.querySelectorAll('input[name="tipo_conta"]');
+  const documentoInput = document.querySelector("#documento");
+  const form = document.querySelector("form");
 
+  const atualizarSelecao = () => {
+    radios.forEach((radio) => {
+      const badge = radio.nextElementSibling;
+      if (!badge) return;
+
+      const selecionado = radio.checked;
+      badge.style.backgroundColor = selecionado ? "var(--accent-primary)" : "transparent";
+      badge.style.borderColor = selecionado ? "var(--accent-primary)" : "var(--border-pill)";
+    });
+
+    const selecionado = document.querySelector('input[name="tipo_conta"]:checked');
+    if (documentoInput && selecionado) {
+      documentoInput.placeholder =
+        selecionado.value === "vendedor" ? "DOCUMENTO (CPF / CNPJ)" : "DOCUMENTO (CPF)";
+    }
+  };
+
+  radios.forEach((radio) => {
+    radio.addEventListener("change", atualizarSelecao);
+  });
+
+  atualizarSelecao();
+
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const tipo = document.querySelector('input[name="tipo_conta"]:checked')?.value || "cliente";
+      const email = document.querySelector("#email")?.value.trim() || "";
+      alert(`Cadastro de ${tipo} enviado para ${email || "a conta"}!`);
+    });
+  }
+});
+  </script>
 </body>
 </html>

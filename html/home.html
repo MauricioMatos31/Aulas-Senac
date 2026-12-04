@@ -5,20 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUMA — Loja</title>
   <link rel="stylesheet" href="../css/home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Creepster&display=swap"
+  rel="stylesheet"
+/>
 </head>
 <body>
   <header>
     <div>
-      <a href="loja.html" aria-label="LUMA — Página inicial da loja">
-        <img src="caminho/da/imagem.png" alt="" width="28" height="28" aria-hidden="true" />
+      <a href="home.html" aria-label="LUMA — Página inicial da loja">
+        <img src="../imagens/alien login.png" alt="" width="28" height="28" aria-hidden="true" />
         <span>LUMA</span>
       </a>
 
-      <form role="search" aria-label="Pesquisar produtos na loja">
-        <label for="pesquisa-loja" class="sr-only">Pesquise aqui</label>
-        <input id="pesquisa-loja" type="search" placeholder="PESQUISE AQUI" />
-        <button type="submit" aria-label="Buscar">🔍</button>
-      </form>
+      <section aria-label="Pesquisa e abas da loja">
+        <form role="search" aria-label="Pesquisar produtos na loja">
+          <label for="pesquisa-loja" class="sr-only">Pesquise aqui</label>
+          <input id="pesquisa-loja" type="search" placeholder="PESQUISE AQUI" />
+          <button type="submit" aria-label="Buscar">🔍</button>
+        </form>
+
+        <nav aria-label="Navegação da loja">
+          <ul>
+            <li><a href="#categorias">CATEGORIAS</a></li>
+            <li><a href="#promocoes">PROMOÇÕES</a></li>
+            <li><a href="#historico">HISTÓRICO</a></li>
+            <li><a href="#contato">CONTATO</a></li>
+          </ul>
+        </nav>
+      </section>
 
       <nav aria-label="Conta e carrinho">
         <a href="#perfil">Mauricio</a>
@@ -28,15 +45,7 @@
       </nav>
     </div>
 
-    <nav aria-label="Navegação da loja">
-      <ul>
-        <li><a href="#categorias">CATEGORIAS</a></li>
-        <li><a href="#promocoes">PROMOÇÕES</a></li>
-        <li><a href="#historico">HISTÓRICO</a></li>
-        <li><a href="#contato">CONTATO</a></li>
-      </ul>
-      <a href="#destino">ENVIAR PARA MAURICIO</a>
-    </nav>
+    <a href="#destino">ENVIAR PARA MAURICIO</a>
   </header>
 
   <main>
